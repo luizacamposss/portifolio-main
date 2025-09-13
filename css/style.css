@@ -1,0 +1,222 @@
+:root {
+    --roxo-escuro: #4A148C;
+    --verde-lima: #AEEA00;
+    --rosa-forte: #F50057;
+    --cinza-claro: #f4f4f9;
+    --cinza-texto: #333;
+    --branco: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+    margin: 0;
+    background-color: var(--cinza-claro);
+    color: var(--cinza-texto);
+}
+
+.menu {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.menu a {
+    color: var(--roxo-escuro);
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 20px;
+    padding: 8px 12px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    display: block;
+    margin-top: 5px;
+    right: 0;
+    background: var(--rosa-forte);
+    transition: width 0.3s ease;
+}
+
+.menu a:hover {
+    color: var(--rosa-forte);
+}
+
+.menu a:hover::after {
+    width: 100%;
+    left: 0;
+    background: var(--rosa-forte);
+}
+
+.cabecalho {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, var(--roxo-escuro), #7b1fa2);
+    color: var(--branco);
+    background: linear-gradient(135deg, var(--roxo-escuro), var(--rosa-forte), #ffc107);
+    background-size: 400% 400%; /* Tamanho grande para a animação ter espaço */
+    animation: animatedGradient 15s ease infinite;
+}
+
+@keyframes animatedGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+.cabecalho h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.sobre,
+.projetos,
+.contato {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px;
+    background: var(--branco);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sobre:hover,
+.projetos:hover,
+.contato:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 2.2rem;
+    color: var(--roxo-escuro);
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--verde-lima);
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: var(--roxo-escuro);
+    margin-top: 30px;
+}
+
+.habilidades-lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+
+.habilidades-lista li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    padding: 20px;
+    background-color: var(--cinza-claro);
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    min-height: 150px; 
+}
+
+.habilidades-lista li:hover {
+    transform: scale(1.05);
+    background-color: var(--verde-lima);
+    color: var(--cinza-texto);
+}
+
+.icone-container {
+    width: 65px; 
+    height: 65px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px; 
+}
+
+
+.icone {
+    max-width: 100%;  
+    max-height: 100%;  
+    object-fit: contain; 
+}
+
+.projeto {
+    background-color: var(--cinza-claro);
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+    border-left: 5px solid var(--roxo-escuro);
+    transition: border-left-color 0.3s ease;
+}
+
+.projeto:hover {
+    border-left-color: var(--rosa-forte);
+}
+
+.projeto h3 {
+    margin-top: 0;
+    color: var(--roxo-escuro);
+}
+
+.contato {
+    text-align: center;
+}
+
+.contato p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.contato a,
+.acesse {
+    color: var(--roxo-escuro);
+    text-decoration: none;
+    font-weight: 600;
+    background-color: var(--verde-lima);
+    padding: 12px 25px;
+    border-radius: 50px;
+    display: inline-block;
+    margin: 5px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.contato a:hover,
+.acesse:hover {
+    background-color: var(--rosa-forte);
+    color: var(--branco);
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(245, 0, 87, 0.3);
+}   
